@@ -246,39 +246,6 @@ footer {
   }
 }
 
-
-/* サイコロの回転・揺れ */
-
-.dice.rolling {
-  animation: dice-roll 0.9s ease-in-out;
-}
-
-@keyframes dice-roll {
-  0% {
-    transform: rotate(0deg) translateY(0);
-  }
-
-  20% {
-    transform: rotate(90deg) translateY(-12px);
-  }
-
-  40% {
-    transform: rotate(200deg) translateY(8px);
-  }
-
-  60% {
-    transform: rotate(320deg) translateY(-10px);
-  }
-
-  80% {
-    transform: rotate(430deg) translateY(5px);
-  }
-
-  100% {
-    transform: rotate(720deg) translateY(0);
-  }
-}
-
 /* クリア演出 */
 
 .result-message.cleared {
