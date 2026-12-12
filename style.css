@@ -1,0 +1,170 @@
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at top, #302044 0%, transparent 55%),
+    #100e17;
+  color: #f5f0ff;
+  font-family: sans-serif;
+}
+
+.site-header {
+  text-align: center;
+  padding: 30px 15px;
+}
+
+.site-header h1 {
+  color: #cda6ff;
+  font-size: clamp(22px, 5vw, 34px);
+  letter-spacing: 2px;
+}
+
+.site-header p,
+footer p {
+  color: #b7a4cc;
+  font-size: 13px;
+  margin-top: 8px;
+}
+
+.game-container {
+  display: flex;
+  justify-content: center;
+  padding: 20px;
+}
+
+.game-panel {
+  width: 100%;
+  max-width: 600px;
+  padding: 30px 24px;
+  border: 1px solid #49365f;
+  border-radius: 20px;
+  background: rgba(33, 24, 47, 0.9);
+  box-shadow: 0 10px 40px #0005;
+  text-align: center;
+}
+
+.eyebrow {
+  color: #cda6ff;
+  font-size: 12px;
+  letter-spacing: 3px;
+}
+
+.game-panel h2 {
+  margin: 12px 0 24px;
+}
+
+.target-area {
+  padding: 20px;
+  border-radius: 14px;
+  background: #171220;
+}
+
+.target-area p {
+  color: #b7a4cc;
+  font-size: 13px;
+}
+
+.target-area h3 {
+  margin: 10px 0;
+  font-size: 30px;
+}
+
+#dice-count {
+  color: #cda6ff;
+  font-size: 12px;
+}
+
+.dice-area {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin: 28px 0;
+}
+
+.dice {
+  width: 58px;
+  height: 58px;
+  display: grid;
+  place-items: center;
+  border-radius: 12px;
+  background: #f5f0ff;
+  color: #251a31;
+  font-size: 25px;
+  font-weight: bold;
+  box-shadow: 0 4px 0 #b8a5cb;
+}
+
+.result-message {
+  min-height: 24px;
+  margin-bottom: 18px;
+  color: #d8c4f2;
+}
+
+.roll-button {
+  width: 100%;
+  padding: 17px;
+  border: none;
+  border-radius: 12px;
+  background: linear-gradient(135deg, #a96de8, #7940bd);
+  color: white;
+  font-size: 17px;
+  font-weight: bold;
+  cursor: pointer;
+  transition: transform 0.2s, filter 0.2s;
+}
+
+.roll-button:hover {
+  transform: translateY(-2px);
+  filter: brightness(1.15);
+}
+
+.roll-button:disabled {
+  opacity: 0.6;
+  cursor: wait;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 12px;
+  margin-top: 22px;
+}
+
+.stat-card {
+  padding: 14px;
+  border-radius: 12px;
+  background: #171220;
+}
+
+.stat-card p {
+  color: #b7a4cc;
+  font-size: 12px;
+  margin-bottom: 8px;
+}
+
+.stat-card strong {
+  font-size: 23px;
+}
+
+footer {
+  text-align: center;
+  padding: 30px;
+}
+
+@media (max-width: 400px) {
+  .game-panel {
+    padding: 24px 14px;
+  }
+
+  .dice {
+    width: 48px;
+    height: 48px;
+  }
+}
