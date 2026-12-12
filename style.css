@@ -87,17 +87,95 @@ footer p {
   margin: 28px 0;
 }
 
+/* =================================
+   3Dサイコロ
+================================= */
+
+/* 3D空間 */
 .dice {
-  width: 58px;
-  height: 58px;
+  width: 64px;
+  height: 64px;
+  position: relative;
+  perspective: 500px;
+  background: transparent;
+  box-shadow: none;
+}
+
+/* キューブ本体 */
+.dice-cube {
+  width: 100%;
+  height: 100%;
+  position: relative;
+  transform-style: preserve-3d;
+  transition: transform 0.5s ease;
+}
+
+/* 6面共通 */
+.dice-face {
+  position: absolute;
+  width: 64px;
+  height: 64px;
   display: grid;
   place-items: center;
-  border-radius: 12px;
-  background: #f5f0ff;
+  background: linear-gradient(145deg, #ffffff, #d9cce9);
+  border: 2px solid #b99bd8;
+  border-radius: 9px;
   color: #251a31;
-  font-size: 25px;
+  font-size: 23px;
   font-weight: bold;
-  box-shadow: 0 4px 0 #b8a5cb;
+  backface-visibility: hidden;
+}
+
+/* 各面の配置 */
+.face-front {
+  transform: translateZ(32px);
+}
+
+.face-back {
+  transform: rotateY(180deg) translateZ(32px);
+}
+
+.face-right {
+  transform: rotateY(90deg) translateZ(32px);
+}
+
+.face-left {
+  transform: rotateY(-90deg) translateZ(32px);
+}
+
+.face-top {
+  transform: rotateX(90deg) translateZ(32px);
+}
+
+.face-bottom {
+  transform: rotateX(-90deg) translateZ(32px);
+}
+
+/* 3D回転アニメーション */
+.dice-cube.rolling {
+  animation: tumble-3d 0.9s ease-in-out;
+}
+
+@keyframes tumble-3d {
+  0% {
+    transform: rotateX(0deg) rotateY(0deg);
+  }
+
+  25% {
+    transform: rotateX(120deg) rotateY(90deg) translateY(-15px);
+  }
+
+  50% {
+    transform: rotateX(260deg) rotateY(200deg) translateY(10px);
+  }
+
+  75% {
+    transform: rotateX(400deg) rotateY(300deg) translateY(-10px);
+  }
+
+  100% {
+    transform: rotateX(540deg) rotateY(450deg);
+  }
 }
 
 .result-message {
