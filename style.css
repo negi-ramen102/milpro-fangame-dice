@@ -168,3 +168,61 @@ footer {
     height: 48px;
   }
 }
+
+
+/* サイコロの回転・揺れ */
+
+.dice.rolling {
+  animation: dice-roll 0.9s ease-in-out;
+}
+
+@keyframes dice-roll {
+  0% {
+    transform: rotate(0deg) translateY(0);
+  }
+
+  20% {
+    transform: rotate(90deg) translateY(-12px);
+  }
+
+  40% {
+    transform: rotate(200deg) translateY(8px);
+  }
+
+  60% {
+    transform: rotate(320deg) translateY(-10px);
+  }
+
+  80% {
+    transform: rotate(430deg) translateY(5px);
+  }
+
+  100% {
+    transform: rotate(720deg) translateY(0);
+  }
+}
+
+/* クリア演出 */
+
+.result-message.cleared {
+  color: #d9a8ff;
+  font-weight: bold;
+  text-shadow: 0 0 12px #a96de8;
+  animation: clear-effect 0.8s ease-in-out;
+}
+
+@keyframes clear-effect {
+  0% {
+    transform: scale(0.8);
+    opacity: 0;
+  }
+
+  60% {
+    transform: scale(1.15);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
