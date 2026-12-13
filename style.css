@@ -241,8 +241,13 @@ footer {
   }
 
   .dice {
-    width: 48px;
-    height: 48px;
+    width: 56px;
+    height: 56px;
+  }
+
+  .dice-face {
+    width: 56px;
+    height: 56px;
   }
 }
 
