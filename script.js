@@ -1,3 +1,4 @@
+
 // ===================================
 // タレント登録
 // ===================================
@@ -28,37 +29,50 @@ let isRolling = false;
 let isCleared = false;
 
 // ===================================
+// サイコロの面の向き
+// ===================================
+
+const faceClasses = [
+  "face-front",
+  "face-back",
+  "face-right",
+  "face-left",
+  "face-top",
+  "face-bottom"
+];
+
+// 選んだ面を正面に向ける回転角度
+const faceRotations = [
+  [0, 0],       // 前
+  [0, 180],     // 後
+  [0, -90],     // 右
+  [0, 90],      // 左
+  [-90, 0],     // 上
+  [90, 0]       // 下
+];
+
+// ===================================
 // 不正解文字の候補を作成
 // ===================================
 
 function getWrongCharacters(correctCharacter) {
-  // 登録されたタレント名から文字を集める
   const allCharacters = [...new Set(
     talents.flatMap(name => [...name])
   )];
 
-  // 正解文字を除外
   const candidates = allCharacters.filter(
     character => character !== correctCharacter
   );
 
-  // 5面分の文字を用意
   const wrongFaces = [];
 
-  while (wrongFaces.length < 5) {
-    if (candidates.length === 0) {
-      wrongFaces.push("？");
-      continue;
-    }
-
+  // 候補が5種類未満でも登録文字だけで5面を埋める
+  for (let i = 0; i < 5; i++) {
     const randomIndex = Math.floor(
       Math.random() * candidates.length
     );
 
     wrongFaces.push(candidates[randomIndex]);
-
-    // 5種類揃うまでは同じ文字を選ばない
-    candidates.splice(randomIndex, 1);
   }
 
   return wrongFaces;
@@ -73,12 +87,12 @@ function createDice() {
 
   targetCharacters.forEach(character => {
     const dice = document.createElement("div");
-
     dice.className = "dice";
-    dice.textContent = "?";
     dice.dataset.target = character;
 
-    // 6面を生成
+    const cube = document.createElement("div");
+    cube.className = "dice-cube";
+
     const faces = [
       character,
       ...getWrongCharacters(character)
@@ -86,6 +100,16 @@ function createDice() {
 
     dice.dataset.faces = JSON.stringify(faces);
 
+    faces.forEach((faceCharacter, index) => {
+      const face = document.createElement("div");
+
+      face.className = `dice-face ${faceClasses[index]}`;
+      face.textContent = "?";
+
+      cube.appendChild(face);
+    });
+
+    dice.appendChild(cube);
     diceArea.appendChild(dice);
   });
 
@@ -112,33 +136,76 @@ function rollDice() {
     ...document.querySelectorAll(".dice")
   ];
 
-  resultMessage.textContent = "サイコロを振っています……";
+  resultMessage.textContent =
+    "サイコロを振っています……";
 
   let matchCount = 0;
 
   diceElements.forEach(dice => {
+    const cube = dice.querySelector(".dice-cube");
     const faces = JSON.parse(dice.dataset.faces);
 
     // 6面からランダムに選択
-    const result = faces[
-      Math.floor(Math.random() * faces.length)
-    ];
+    const resultIndex = Math.floor(
+      Math.random() * faces.length
+    );
+
+    const result = faces[resultIndex];
 
     if (result === dice.dataset.target) {
       matchCount++;
     }
 
-    dice.classList.remove("rolling");
-    void dice.offsetWidth;
-    dice.classList.add("rolling");
+    // すべての面を表示状態にする
+    const faceElements = cube.querySelectorAll(".dice-face");
 
-    dice.textContent = result;
+    faceElements.forEach((face, index) => {
+      face.textContent = faces[index];
+    });
+
+    // 前回のアニメーションをリセット
+    cube.classList.remove("rolling");
+    cube.style.transform = "";
+
+    // 再描画してからアニメーション開始
+    void cube.offsetWidth;
+
+    // 選ばれた面の最終角度を設定
+    const [rotateX, rotateY] =
+      faceRotations[resultIndex];
+
+    // 回転を加えて自然に停止させる
+    cube.style.setProperty(
+      "--end-transform",
+      `rotateX(${rotateX + 720}deg) rotateY(${rotateY + 720}deg)`
+    );
+
+    cube.classList.add("rolling");
   });
 
   // アニメーション終了後に判定
   setTimeout(() => {
     diceElements.forEach(dice => {
-      dice.classList.remove("rolling");
+      const cube = dice.querySelector(".dice-cube");
+
+      cube.classList.remove("rolling");
+
+      // 選ばれた面を正面に固定
+      const faces = JSON.parse(dice.dataset.faces);
+      const faceElements = cube.querySelectorAll(".dice-face");
+
+      const resultIndex = [...faceElements].findIndex(
+        (face, index) => {
+          return face.textContent === faces[index];
+        }
+      );
+
+      // アニメーションの最終位置を維持
+      const currentTransform = cube.style.getPropertyValue(
+        "--end-transform"
+      );
+
+      cube.style.transform = currentTransform;
     });
 
     rollCountElement.textContent = rollCount;
@@ -148,7 +215,10 @@ function rollDice() {
 
     if (matchCount === targetCharacters.length) {
       isCleared = true;
-      resultMessage.textContent = "🎉 CLEAR!! おめでとう！";
+
+      resultMessage.textContent =
+        "🎉 CLEAR!! おめでとう！";
+
       resultMessage.classList.add("cleared");
       rollButton.textContent = "クリア！";
     } else {
@@ -158,6 +228,7 @@ function rollDice() {
 
     isRolling = false;
     rollButton.disabled = isCleared;
+
   }, 900);
 }
 
