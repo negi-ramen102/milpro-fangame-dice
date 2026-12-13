@@ -162,19 +162,19 @@ footer p {
   }
 
   25% {
-    transform: rotateX(120deg) rotateY(90deg) translateY(-15px);
+    transform: rotateX(180deg) rotateY(180deg) translateY(-15px);
   }
 
   50% {
-    transform: rotateX(260deg) rotateY(200deg) translateY(10px);
+    transform: rotateX(360deg) rotateY(360deg) translateY(10px);
   }
 
   75% {
-    transform: rotateX(400deg) rotateY(300deg) translateY(-10px);
+    transform: rotateX(540deg) rotateY(540deg) translateY(-10px);
   }
 
   100% {
-    transform: rotateX(540deg) rotateY(450deg);
+    transform: var(--end-transform);
   }
 }
 
@@ -248,6 +248,30 @@ footer {
   .dice-face {
     width: 56px;
     height: 56px;
+  }
+
+  .face-front {
+    transform: translateZ(28px);
+  }
+
+  .face-back {
+    transform: rotateY(180deg) translateZ(28px);
+  }
+
+  .face-right {
+    transform: rotateY(90deg) translateZ(28px);
+  }
+
+  .face-left {
+    transform: rotateY(-90deg) translateZ(28px);
+  }
+
+  .face-top {
+    transform: rotateX(90deg) translateZ(28px);
+  }
+
+  .face-bottom {
+    transform: rotateX(-90deg) translateZ(28px);
   }
 }
 
