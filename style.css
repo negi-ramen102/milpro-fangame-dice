@@ -153,24 +153,33 @@ footer p {
 
 /* 3D回転アニメーション */
 .dice-cube.rolling {
-  animation: tumble-3d 0.9s ease-in-out;
+  animation: tumble-3d 1.5s cubic-bezier(0.22, 0.75, 0.25, 1) forwards;
+  will-change: transform;
 }
 
 @keyframes tumble-3d {
   0% {
-    transform: rotateX(0deg) rotateY(0deg);
+    transform: rotateX(0deg) rotateY(0deg) translateY(0);
   }
 
-  25% {
-    transform: rotateX(180deg) rotateY(180deg) translateY(-15px);
+  15% {
+    transform: rotateX(180deg) rotateY(120deg) translateY(-22px);
   }
 
-  50% {
-    transform: rotateX(360deg) rotateY(360deg) translateY(10px);
+  35% {
+    transform: rotateX(360deg) rotateY(300deg) translateY(8px);
+  }
+
+  55% {
+    transform: rotateX(540deg) rotateY(480deg) translateY(-15px);
   }
 
   75% {
-    transform: rotateX(540deg) rotateY(540deg) translateY(-10px);
+    transform: rotateX(650deg) rotateY(620deg) translateY(5px);
+  }
+
+  90% {
+    transform: var(--end-transform);
   }
 
   100% {
