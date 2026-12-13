@@ -92,11 +92,12 @@ footer p {
 ================================= */
 
 /* 3D空間 */
+
 .dice {
   width: 64px;
   height: 64px;
   position: relative;
-  perspective: 500px;
+  perspective: 800px;
   background: transparent;
   box-shadow: none;
 }
