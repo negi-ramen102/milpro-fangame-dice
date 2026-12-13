@@ -229,7 +229,7 @@ function rollDice() {
     isRolling = false;
     rollButton.disabled = isCleared;
 
-  }, 900);
+  }, 1500);
 }
 
 // ===================================
